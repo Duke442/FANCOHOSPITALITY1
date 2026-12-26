@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fanco Hospitality Hotel | Luxury Stay & Conference Hub in Bamahu, Wa</title>
+  <meta name="description" content="Book direct at Fanco Hospitality Hotel in Bamahu, Wa (near SDD-UBIDS). Enjoy spacious AC rooms, free breakfast, free parking, swimming pool, buffet dining, and conference facilities." />
+
+  <!-- Fonts & Bootstrap 5 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+
+  <style>
+    :root {
+      --fanco-green: #123328;
+      --fanco-green-dark: #0b211a;
+      --fanco-gold: #c8a256;
+      --fanco-gold-hover: #b38e43;
+      --fanco-cream: #f8f6f1;
+      --fanco-ink: #1e2421;
+      --fanco-muted: #5f6b65;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      color: var(--fanco-ink);
+      background-color: #ffffff;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .font-serif {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+
+    /* Navbar */
+    .navbar {
+      transition: background-color 0.35s ease, box-shadow 0.35s ease, padding 0.35s ease;
+      padding: 1rem 0;
+    }
+    .navbar.scrolled {
+      background-color: rgba(11, 33, 26, 0.96) !important;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.14);
+      padding: 0.65rem 0;
+    }
+    .navbar-brand {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.45rem;
+      letter-spacing: 0.02em;
+    }
+    .nav-link {
+      color: rgba(255, 255, 255, 0.9) !important;
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: color 0.25s ease;
+    }
+    .nav-link:hover { color: var(--fanco-gold) !important; }
+
+    /* Buttons */
+    .btn-gold {
+      background-color: var(--fanco-gold);
+      color: #fff;
+      font-weight: 600;
+      border: none;
+      padding: 0.7rem 1.4rem;
+      border-radius: 999px;
+      transition: transform 0.2s ease, background-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .btn-gold:hover {
+      background-color: var(--fanco-gold-hover);
+      color: #fff;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px rgba(200, 162, 86, 0.28);
+    }
+    .btn-outline-fanco {
+      border: 1.5px solid var(--fanco-green);
+      color: var(--fanco-green);
+      font-weight: 600;
+      border-radius: 999px;
+      padding: 0.6rem 1.25rem;
+      transition: all 0.25s ease;
+    }
+    .btn-outline-fanco:hover {
+      background-color: var(--fanco-green);
+      color: #fff;
+      transform: translateY(-2px);
+    }
+
+    /* Hero using real pool photo */
+    .hero {
+      min-height: 92vh;
+      background:
+        linear-gradient(135deg, rgba(11, 33, 26, 0.80) 0%, rgba(18, 51, 40, 0.58) 100%),
+        url('unnamed (4).jpg') center/cover no-repeat;
+      display: flex;
+      align-items: center;
+      padding-top: 90px;
+      padding-bottom: 60px;
+      color: #fff;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 0.4rem 1rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      backdrop-filter: blur(6px);
+    }
+
+    /* Quick Booking Card */
+    .booking-bar {
+      background: #ffffff;
+      color: var(--fanco-ink);
+      border-radius: 18px;
+      padding: 1.35rem;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.22);
+    }
+    .booking-bar label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--fanco-muted);
+      margin-bottom: 0.35rem;
+    }
+
+    /* Cards & Media */
+    .surface-cream { background-color: var(--fanco-cream); }
+    .feature-card, .room-card, .review-card {
+      border: 1px solid rgba(18, 51, 40, 0.08);
+      border-radius: 16px;
+      background: #fff;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .feature-card:hover, .room-card:hover, .review-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 18px 36px rgba(18, 51, 40, 0.1);
+    }
+    .room-img-wrap {
+      overflow: hidden;
+      border-top-left-radius: 16px;
+      border-top-right-radius: 16px;
+    }
+    .room-card img {
+      height: 225px;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+    .room-card:hover img { transform: scale(1.04); }
+
+    .gallery-img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      border-radius: 14px;
+      transition: transform 0.35s ease;
+    }
+    .gallery-img:hover { transform: scale(1.02); }
+
+    .icon-box {
+      width: 52px;
+      height: 52px;
+      border-radius: 12px;
+      background: rgba(200, 162, 86, 0.14);
+      color: var(--fanco-green);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+    }
+
+    /* Brand Identity Banner */
+    .brand-section {
+      background-color: var(--fanco-green);
+      color: #fff;
+    }
+    .value-pill {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(200, 162, 86, 0.35);
+      border-radius: 16px;
+      padding: 1.75rem;
+      height: 100%;
+    }
+
+    /* Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; transition: none; }
+    }
+
+    /* Floating WhatsApp */
+    .wa-float {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 1050;
+      background: #25d366;
+      color: #fff;
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.75rem;
+      box-shadow: 0 10px 24px rgba(37, 211, 102, 0.35);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      text-decoration: none;
+    }
+    .wa-float:hover {
+      color: #fff;
+      transform: scale(1.08);
+      box-shadow: 0 14px 28px rgba(37, 211, 102, 0.45);
+    }
+
+    footer {
+      background-color: var(--fanco-green-dark);
+      color: rgba(255, 255, 255, 0.8);
+    }
+    footer a {
+      color: rgba(255, 255, 255, 0.8);
+      text-decoration: none;
+    }
+    footer a:hover { color: var(--fanco-gold); }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="navbar navbar-expand-lg navbar-dark fixed-top bg-transparent" id="mainNav">
+    <div class="container">
+      <a class="navbar-brand fw-bold text-white" href="#">
+        Fanco <span style="color: var(--fanco-gold);">Hospitality</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-3 me-lg-4">
+          <li class="nav-item"><a class="nav-link" href="#rooms">Rooms</a></li>
+          <li class="nav-item"><a class="nav-link" href="#dining-events">Dining &amp; Events</a></li>
+          <li class="nav-item"><a class="nav-link" href="#amenities">Amenities</a></li>
+          <li class="nav-item"><a class="nav-link" href="#gallery">Gallery</a></li>
+          <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="#faq">FAQ</a></li>
+        </ul>
+        <a href="#booking-widget" class="btn btn-gold btn-sm mt-3 mt-lg-0">Book Direct</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <header class="hero">
+    <div class="container">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-7 reveal">
+          <div class="hero-badge mb-4">
+            <i class="bi bi-star-fill text-warning"></i>
+            <span>3.8 / 5 Rating · 118+ Google Reviews · Bamahu, Wa</span>
+          </div>
+          <h1 class="display-4 fw-bold mb-3 lh-sm">
+            Quiet Luxury &amp; Grand Hospitality in Bamahu, Wa.
+          </h1>
+          <p class="lead opacity-90 mb-4" style="max-width: 580px;">
+            Spacious air-conditioned rooms, complimentary breakfast, refreshing pools, buffet dining, and serene privacy right by SDD-UBIDS—just 15 minutes from Wa Na Palace.
+          </p>
+          <div class="d-flex flex-wrap gap-3">
+            <a href="#rooms" class="btn btn-gold btn-lg">Explore Rooms</a>
+            <a href="tel:0551504549" class="btn btn-outline-light btn-lg rounded-pill px-4">
+              <i class="bi bi-telephone me-2"></i>055 150 4549
+            </a>
+          </div>
+        </div>
+
+        <!-- Direct WhatsApp Availability Bar -->
+        <div class="col-lg-5 reveal" id="booking-widget">
+          <div class="booking-bar">
+            <h3 class="h5 fw-bold mb-1" style="color: var(--fanco-green);">Check Availability</h3>
+            <p class="small text-muted mb-3">Book directly via WhatsApp for instant confirmation &amp; best rates.</p>
+            <form id="bookingForm">
+              <div class="row g-3">
+                <div class="col-6">
+                  <label for="checkIn">Check-in</label>
+                  <input type="date" id="checkIn" class="form-control" required />
+                </div>
+                <div class="col-6">
+                  <label for="checkOut">Check-out</label>
+                  <input type="date" id="checkOut" class="form-control" required />
+                </div>
+                <div class="col-6">
+                  <label for="guests">Guests</label>
+                  <select id="guests" class="form-select">
+                    <option value="1 Guest">1 Guest</option>
+                    <option value="2 Guests" selected>2 Guests</option>
+                    <option value="3 Guests">3 Guests</option>
+                    <option value="4+ Guests / Family">4+ Guests / Family</option>
+                  </select>
+                </div>
+                <div class="col-6">
+                  <label for="roomType">Room Type</label>
+                  <select id="roomType" class="form-select">
+                    <option value="Family Suite (from GHS 948)">Family Suite</option>
+                    <option value="Executive King Room">Executive King</option>
+                    <option value="Standard AC Room">Standard AC</option>
+                    <option value="Conference / Event Inquiry">Conference / Event</option>
+                  </select>
+                </div>
+                <div class="col-12 mt-4">
+                  <button type="submit" class="btn btn-gold w-100 py-2">
+                    <i class="bi bi-whatsapp me-2"></i>Request Booking on WhatsApp
+                  </button>
+                </div>
+              </div>
+            </form>
+            <div class="d-flex justify-content-between small text-muted mt-3 pt-2 border-top">
+              <span><i class="bi bi-check-circle-fill text-success me-1"></i>Free Breakfast</span>
+              <span><i class="bi bi-clock me-1"></i>Check-out: 11:00 AM</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Trust Strip -->
+  <section class="py-4 border-bottom bg-white">
+    <div class="container">
+      <div class="row text-center g-3 align-items-center">
+        <div class="col-6 col-md-3"><i class="bi bi-cup-hot text-warning me-2"></i><strong>Free Breakfast</strong></div>
+        <div class="col-6 col-md-3"><i class="bi bi-car-front text-warning me-2"></i><strong>Free Parking</strong></div>
+        <div class="col-6 col-md-3"><i class="bi bi-water text-warning me-2"></i><strong>Pool &amp; Spa</strong></div>
+        <div class="col-6 col-md-3"><i class="bi bi-clock-history text-warning me-2"></i><strong>24/7 Front Desk</strong></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Rooms & Suites -->
+  <section id="rooms" class="py-5 surface-cream">
+    <div class="container py-4">
+      <div class="text-center mx-auto mb-5 reveal">
+        <span class="text-uppercase fw-bold small" style="color: var(--fanco-gold); letter-spacing: 0.1em;">Accommodations</span>
+        <h2 class="display-6 fw-bold mt-1" style="color: var(--fanco-green);">Rest Easy in Spacious Comfort</h2>
+        <p class="text-muted mx-auto" style="max-width: 600px;">Actual photos of our air-conditioned rooms right beside SDD-UBIDS in Bamahu, Wa.</p>
+      </div>
+
+      <div class="row g-4">
+        <!-- Family Suite -->
+        <div class="col-md-4 reveal">
+          <div class="room-card h-100 d-flex flex-column">
+            <div class="room-img-wrap">
+              <img src="unnamed (2).jpg" class="w-100" alt="Family Suite with ambient lighting and lounge seating at Fanco Hospitality Hotel" loading="lazy" />
+            </div>
+            <div class="p-4 d-flex flex-column flex-grow-1">
+              <div class="d-flex justify-content-between align-items-baseline mb-2">
+                <h3 class="h5 fw-bold mb-0">Family Suite</h3>
+                <span class="fw-bold" style="color: var(--fanco-green);">GHS 948<small class="text-muted fw-normal">/night</small></span>
+              </div>
+              <p class="small text-muted mb-3">Spacious suite with lounge chairs, ambient lighting, complimentary breakfast, and free cancellation options.</p>
+              <div class="d-flex flex-wrap gap-2 small text-muted mb-4">
+                <span class="badge bg-light text-dark border">AC &amp; Fan</span>
+                <span class="badge bg-light text-dark border">Free Breakfast</span>
+                <span class="badge bg-light text-dark border">Lounge Chairs</span>
+              </div>
+              <button class="btn btn-outline-fanco w-100 mt-auto book-room-btn" data-room="Family Suite (from GHS 948)">
+                Reserve Suite
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Executive King Room -->
+        <div class="col-md-4 reveal">
+          <div class="room-card h-100 d-flex flex-column">
+            <div class="room-img-wrap">
+              <img src="unnamed (1).jpg" class="w-100" alt="Executive King Room with desk and TV at Fanco Hospitality Hotel" loading="lazy" />
+            </div>
+            <div class="p-4 d-flex flex-column flex-grow-1">
+              <div class="d-flex justify-content-between align-items-baseline mb-2">
+                <h3 class="h5 fw-bold mb-0">Executive King Room</h3>
+                <span class="fw-bold" style="color: var(--fanco-green);">Ask Rate</span>
+              </div>
+              <p class="small text-muted mb-3">Tailored for business travelers seeking quiet focus with a work desk, mounted TV, and 24-hour room service.</p>
+              <div class="d-flex flex-wrap gap-2 small text-muted mb-4">
+                <span class="badge bg-light text-dark border">King Bed</span>
+                <span class="badge bg-light text-dark border">Work Desk</span>
+                <span class="badge bg-light text-dark border">TV &amp; AC</span>
+              </div>
+              <button class="btn btn-outline-fanco w-100 mt-auto book-room-btn" data-room="Executive King Room">
+                Check Availability
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Standard AC Room -->
+        <div class="col-md-4 reveal">
+          <div class="room-card h-100 d-flex flex-column">
+            <div class="room-img-wrap">
+              <img src="unnamed (3).jpg" class="w-100" alt="Standard AC Room at Fanco Hospitality Hotel" loading="lazy" />
+            </div>
+            <div class="p-4 d-flex flex-column flex-grow-1">
+              <div class="d-flex justify-content-between align-items-baseline mb-2">
+                <h3 class="h5 fw-bold mb-0">Standard AC Room</h3>
+                <span class="fw-bold" style="color: var(--fanco-green);">Ask Rate</span>
+              </div>
+              <p class="small text-muted mb-3">Bright, serene comfort with great value for solo visitors, academic guests, and weekend stays in Wa.</p>
+              <div class="d-flex flex-wrap gap-2 small text-muted mb-4">
+                <span class="badge bg-light text-dark border">AC &amp; Fan</span>
+                <span class="badge bg-light text-dark border">Private Bath</span>
+                <span class="badge bg-light text-dark border">Free Parking</span>
+              </div>
+              <button class="btn btn-outline-fanco w-100 mt-auto book-room-btn" data-room="Standard AC Room">
+                Check Availability
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Dining & Poolside Events Spotlight -->
+  <section id="dining-events" class="py-5 bg-white">
+    <div class="container py-4">
+      <div class="row align-items-center g-5 mb-5">
+        <div class="col-lg-6 reveal">
+          <img src="unnamed (7).jpg" class="img-fluid rounded-4 shadow" alt="Buffet dining at Fanco Hospitality Hotel" loading="lazy" />
+        </div>
+        <div class="col-lg-6 reveal">
+          <span class="text-uppercase fw-bold small" style="color: var(--fanco-gold); letter-spacing: 0.1em;">24/7 Dining &amp; Buffet</span>
+          <h2 class="display-6 fw-bold mt-2 mb-3" style="color: var(--fanco-green);">Fresh Buffet Spreads &amp; All-Day Dining</h2>
+          <p class="text-muted mb-4">
+            Start your morning with complimentary breakfast or enjoy our rich buffet dinners, restaurant table service, bar, and 24-hour room service prepared for both overnight guests and events.
+          </p>
+          <button class="btn btn-gold book-room-btn" data-room="Conference / Event Inquiry">
+            <i class="bi bi-whatsapp me-2"></i>Inquire About Catering
+          </button>
+        </div>
+      </div>
+
+      <div class="row align-items-center g-5 flex-lg-row-reverse">
+        <div class="col-lg-6 reveal">
+          <img src="unnamed (9).jpg" class="img-fluid rounded-4 shadow" alt="Poolside event and group hangout at Fanco Hospitality Hotel" loading="lazy" />
+        </div>
+        <div class="col-lg-6 reveal">
+          <span class="text-uppercase fw-bold small" style="color: var(--fanco-gold); letter-spacing: 0.1em;">Poolside &amp; Conferences</span>
+          <h2 class="display-6 fw-bold mt-2 mb-3" style="color: var(--fanco-green);">Host Lively Poolside Hangouts &amp; Grand Events</h2>
+          <p class="text-muted mb-4">
+            From weekend poolside socials under canopy tents to corporate retreats, academic summits, and weddings, our spacious Bamahu grounds give your guests room to connect and celebrate.
+          </p>
+          <button class="btn btn-outline-fanco book-room-btn" data-room="Conference / Event Inquiry">
+            Request Event Quote
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Amenities Grid -->
+  <section id="amenities" class="py-5 surface-cream">
+    <div class="container py-4">
+      <div class="text-center mb-5 reveal">
+        <span class="text-uppercase fw-bold small" style="color: var(--fanco-gold); letter-spacing: 0.1em;">On-Site Experiences</span>
+        <h2 class="display-6 fw-bold mt-1" style="color: var(--fanco-green);">Everything You Need in One Place</h2>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-4 reveal">
+          <div class="feature-card p-4 h-100">
+            <div class="icon-box mb-3"><i class="bi bi-water"></i></div>
+            <h3 class="h5 fw-bold">Pools &amp; Relaxation</h3>
+            <p class="small text-muted mb-0">Outdoor and indoor pools, wading area, hot tub, and weekend poolside promos designed for unwinding in Wa.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4 reveal">
+          <div class="feature-card p-4 h-100">
+            <div class="icon-box mb-3"><i class="bi bi-egg-fried"></i></div>
+            <h3 class="h5 fw-bold">24/7 Restaurant &amp; Bar</h3>
+            <p class="small text-muted mb-0">Complimentary breakfast, table service, buffet dinners, bar, and round-the-clock room service.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4 reveal">
+          <div class="feature-card p-4 h-100">
+            <div class="icon-box mb-3"><i class="bi bi-heart-pulse"></i></div>
+            <h3 class="h5 fw-bold">Spa &amp; Fitness Center</h3>
+            <p class="small text-muted mb-0">Stay active in our fitness center or recharge with spa services during your stay.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4 reveal">
+          <div class="feature-card p-4 h-100">
+            <div class="icon-box mb-3"><i class="bi bi-airplane"></i></div>
+            <h3 class="h5 fw-bold">Airport Shuttle &amp; Parking</h3>
+            <p class="small text-muted mb-0">Free on-site parking plus airport shuttle arrangements upon request (extra charge applies).</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4 reveal">
+          <div class="feature-card p-4 h-100">
+            <div class="icon-box mb-3"><i class="bi bi-shield-check"></i></div>
+            <h3 class="h5 fw-bold">24-Hour Front Desk</h3>
+            <p class="small text-muted mb-0">Baggage storage, concierge, wake-up calls, laundry services, and on-site convenience store.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4 reveal">
+          <div class="feature-card p-4 h-100">
+            <div class="icon-box mb-3"><i class="bi bi-people"></i></div>
+            <h3 class="h5 fw-bold">Kid-Friendly &amp; Accessible</h3>
+            <p class="small text-muted mb-0">Spacious grounds with activities for kids, quiet privacy, and accessible facilities.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Photo Gallery Strip -->
+  <section id="gallery" class="py-5 bg-white">
+    <div class="container py-4">
+      <div class="text-center mb-5 reveal">
+        <span class="text-uppercase fw-bold small" style="color: var(--fanco-gold); letter-spacing: 0.1em;">Inside Fanco</span>
+        <h2 class="display-6 fw-bold mt-1" style="color: var(--fanco-green);">Around Our Grounds</h2>
+      </div>
+      <div class="row g-3 reveal">
+        <div class="col-6 col-md-4"><img src="unnamed (4).jpg" class="gallery-img" alt="Main outdoor swimming pool" loading="lazy" /></div>
+        <div class="col-6 col-md-4"><img src="unnamed (5).jpg" class="gallery-img" alt="Pool view next to hotel building" loading="lazy" /></div>
+        <div class="col-6 col-md-4"><img src="unnamed (6).jpg" class="gallery-img" alt="Secondary tiled pool and grounds" loading="lazy" /></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Vision, Mission & Values -->
+  <section id="about" class="py-5 brand-section">
+    <div class="container py-4">
+      <div class="text-center mb-5 reveal">
+        <span class="text-uppercase fw-bold small" style="color: var(--fanco-gold); letter-spacing: 0.1em;">Who We Are</span>
+        <h2 class="display-6 fw-bold mt-1">Deliberately Designed for Excellence</h2>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-4 reveal">
+          <div class="value-pill">
+            <h3 class="h4 fw-bold mb-3" style="color: var(--fanco-gold);">Our Vision</h3>
+            <p class="mb-0 opacity-90">Hub of excellence in the hospitality industry devoted to satisfying the taste and expectations of our cherished clients and stakeholders.</p>
+          </div>
+        </div>
+        <div class="col-md-4 reveal">
+          <div class="value-pill">
+            <h3 class="h4 fw-bold mb-3" style="color: var(--fanco-gold);">Our Mission</h3>
+            <p class="mb-0 opacity-90">To provide a standard of excellence in the hospitality industry deliberately designed to satisfy our guests. Our brand is purposefully crafted to leave a memorable experience and an exciting impression in the minds of our clients.</p>
+          </div>
+        </div>
+        <div class="col-md-4 reveal">
+          <div class="value-pill">
+            <h3 class="h4 fw-bold mb-3" style="color: var(--fanco-gold);">Our Values</h3>
+            <p class="mb-0 opacity-90">Our core values dictate that we are Fanco in creating excellence in the hospitality industry.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="py-5 surface-cream">
+    <div class="container py-4" style="max-width: 820px;">
+      <div class="text-center mb-5 reveal">
+        <span class="text-uppercase fw-bold small" style="color: var(--fanco-gold); letter-spacing: 0.1em;">Good to Know</span>
+        <h2 class="display-6 fw-bold mt-1" style="color: var(--fanco-green);">Frequently Asked Questions</h2>
+      </div>
+      <div class="accordion reveal" id="faqAccordion">
+        <div class="accordion-item border-0 mb-3 rounded-3 shadow-sm overflow-hidden">
+          <h3 class="accordion-header">
+            <button class="accordion-button fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#f1">
+              What time is check-out?
+            </button>
+          </h3>
+          <div id="f1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+            <div class="accordion-body text-muted small">Check-out time is <strong>11:00 AM</strong>. Early check-in or late check-out can be requested directly through our 24-hour front desk.</div>
+          </div>
+        </div>
+        <div class="accordion-item border-0 mb-3 rounded-3 shadow-sm overflow-hidden">
+          <h3 class="accordion-header">
+            <button class="accordion-button collapsed fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#f2">
+              Is breakfast and parking included?
+            </button>
+          </h3>
+          <div id="f2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+            <div class="accordion-body text-muted small">Yes! Complimentary breakfast and free on-site parking are available. Wi-Fi is available (confirm any extra charge when booking direct).</div>
+          </div>
+        </div>
+        <div class="accordion-item border-0 mb-3 rounded-3 shadow-sm overflow-hidden">
+          <h3 class="accordion-header">
+            <button class="accordion-button collapsed fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#f3">
+              How far is the hotel from Wa Na Palace?
+            </button>
+          </h3>
+          <div id="f3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+            <div class="accordion-body text-muted small">Fanco Hospitality Hotel is located at SDD-UBIDS, Bamahu—approximately <strong>15 minutes from Wa Na Palace</strong>. Airport shuttle pickups can be arranged upon request.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="py-5">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-5">
+          <h3 class="h4 fw-bold text-white mb-2">Fanco <span style="color: var(--fanco-gold);">Hospitality</span> Hotel</h3>
+          <p class="small mb-3">SDD - UBIDS, Bamahu, Wa, Upper West Region, Ghana</p>
+          <p class="small mb-1"><i class="bi bi-telephone me-2 text-warning"></i><a href="tel:0551504549">055 150 4549</a></p>
+          <p class="small mb-0"><i class="bi bi-clock me-2 text-warning"></i>Check-out: 11:00 AM · 24-Hour Front Desk</p>
+        </div>
+        <div class="col-6 col-lg-3">
+          <h4 class="h6 fw-bold text-white mb-3">Explore</h4>
+          <ul class="list-unstyled small d-grid gap-2">
+            <li><a href="#rooms">Rooms &amp; Suites</a></li>
+            <li><a href="#dining-events">Dining &amp; Events</a></li>
+            <li><a href="#gallery">Photo Gallery</a></li>
+            <li><a href="#about">Vision &amp; Mission</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-lg-4">
+          <h4 class="h6 fw-bold text-white mb-3">Direct Reservations</h4>
+          <p class="small">Message us on WhatsApp for instant room quotes, weekend pool promos, or conference bookings.</p>
+          <a href="#booking-widget" class="btn btn-gold btn-sm">Check Availability</a>
+        </div>
+      </div>
+      <div class="border-top border-secondary border-opacity-25 mt-4 pt-4 text-center small opacity-75">
+        &copy; <span id="year"></span> Fanco Hospitality Hotel. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp CTA -->
+  <a href="https://wa.me/233551504549?text=Hello%20Fanco%20Hospitality%20Hotel%2C%20I%20would%20like%20to%20inquire%20about%20a%20reservation." target="_blank" rel="noopener" class="wa-float" aria-label="Chat on WhatsApp">
+    <i class="bi bi-whatsapp"></i>
+  </a>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    const PHONE_WA = "233551504549";
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    const mainNav = document.getElementById("mainNav");
+    window.addEventListener("scroll", () => {
+      mainNav.classList.toggle("scrolled", window.scrollY > 40);
+    }, { passive: true });
+
+    const checkInInput = document.getElementById("checkIn");
+    const checkOutInput = document.getElementById("checkOut");
+    const today = new Date();
+    const tomorrow = new Date(today);
+    tomorrow.setDate(today.getDate() + 1);
+    checkInInput.valueAsDate = today;
+    checkOutInput.valueAsDate = tomorrow;
+
+    document.getElementById("bookingForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const message =
+        `Hello Fanco Hospitality Hotel,\n` +
+        `I would like to check availability:\n` +
+        `• Room/Inquiry: ${document.getElementById("roomType").value}\n` +
+        `• Check-in: ${checkInInput.value}\n` +
+        `• Check-out: ${checkOutInput.value}\n` +
+        `• Guests: ${document.getElementById("guests").value}\n` +
+        `Please share the best direct rate and confirmation details.`;
+      window.open(`https://wa.me/${PHONE_WA}?text=${encodeURIComponent(message)}`, "_blank", "noopener");
+    });
+
+    document.querySelectorAll(".book-room-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const roomName = btn.getAttribute("data-room");
+        const select = document.getElementById("roomType");
+        for (const option of select.options) {
+          if (option.value === roomName) {
+            select.value = roomName;
+            break;
+          }
+        }
+        document.getElementById("booking-widget").scrollIntoView({ behavior: "smooth", block: "center" });
+      });
+    });
+
+    const observer = new IntersectionObserver((entries, obs) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          obs.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
+  </script>
+</body>
+</html>
